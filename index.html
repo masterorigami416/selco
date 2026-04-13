@@ -67,6 +67,36 @@
       background: #4a90e2;
     }
 
+    #home {
+      background: white;
+      padding: 60px 20px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      margin: 40px auto;
+      max-width: 1200px;
+    }
+
+    #home h2 {
+      color: #4a90e2;
+      margin-bottom: 20px;
+    }
+
+    #home p {
+      font-size: 1.1rem;
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    #home img {
+      transition: transform 0.3s ease;
+    }
+
+    #home img:hover {
+      transform: scale(1.1);
+    }
+
     .container {
       max-width: 1200px;
       margin: 40px auto;
@@ -144,6 +174,57 @@
       background: #357abd;
     }
 
+    #discussion {
+      background: white;
+      padding: 40px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    #discussion h2 {
+      color: #4a90e2;
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    #chatbox {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    #chatlog {
+      border: 1px solid #ddd;
+      height: 300px;
+      overflow-y: auto;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #f9f9f9;
+      border-radius: 5px;
+    }
+
+    #userInput {
+      width: 70%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      margin-right: 10px;
+    }
+
+    #chatbox button {
+      padding: 10px 20px;
+      background: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #chatbox button:hover {
+      background: #357abd;
+    }
+
     footer {
       background: #333;
       color: white;
@@ -191,6 +272,45 @@
     </ul>
   </nav>
 
+<section id="home">
+  <h2>Welcome to Self Growth Hub</h2>
+  <p>This app helps you grow by offering AI discussions, book recommendations, communication training, and personalized progress tracking.</p>
+
+  <div style="display:flex; justify-content:center; gap:40px; margin-top:30px;">
+    <!-- AI Help Icon -->
+    <div style="text-align:center;">
+      <a href="#discussion">
+        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png" alt="AI Help" width="80">
+        <p>AI Help</p>
+      </a>
+    </div>
+
+    <!-- Books Icon -->
+    <div style="text-align:center;">
+      <a href="#books">
+        <img src="https://cdn-icons-png.flaticon.com/512/29/29302.png" alt="Books" width="80">
+        <p>Books</p>
+      </a>
+    </div>
+
+    <!-- User Profile Icon -->
+    <div style="text-align:center;">
+      <a href="#profile">
+        <img src="https://cdn-icons-png.flaticon.com/512/1077/1077012.png" alt="Profile" width="80">
+        <p>User Profile</p>
+      </a>
+    </div>
+
+    <!-- Help Contact Icon -->
+    <div style="text-align:center;">
+      <a href="#contact">
+        <img src="https://cdn-icons-png.flaticon.com/512/597/597177.png" alt="Help Contact" width="80">
+        <p>Help & Contact</p>
+      </a>
+    </div>
+  </div>
+</section>
+
   <div class="container">
     <section class="hero">
       <h2>Welcome to Your Growth Journey</h2>
@@ -235,10 +355,42 @@
         <a href="#assessment" class="cta-button">Take Assessment</a>
       </div>
     </div>
+
+    <section id="discussion">
+      <h2>Virtual AI Discussions</h2>
+      <div id="chatbox">
+        <div id="chatlog"></div>
+        <input type="text" id="userInput" placeholder="Type your message...">
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </section>
+
   </div>
 
   <footer>
     <p>&copy; 2026 Self Growth Hub. All rights reserved. | Empowering personal transformation worldwide.</p>
   </footer>
+
+<script>
+  function sendMessage() {
+    const input = document.getElementById("userInput");
+    const chatlog = document.getElementById("chatlog");
+
+    if (input.value.trim() !== "") {
+      // Show user message
+      const userMsg = document.createElement("p");
+      userMsg.textContent = "You: " + input.value;
+      chatlog.appendChild(userMsg);
+
+      // Simple AI response (placeholder)
+      const aiMsg = document.createElement("p");
+      aiMsg.textContent = "AI: That's interesting! Tell me more.";
+      chatlog.appendChild(aiMsg);
+
+      input.value = "";
+    }
+  }
+</script>
+
 </body>
 </html>
